@@ -17,6 +17,14 @@ artifact
   When written to file, artifacts typically have the extension {term}`qza`.
   Artifacts can be provided as input to {term}`actions <action>` or exported from `rachis` for use with other software.
 
+artifact cache
+: A directory where {term}`rachis` stores {term}`results <result>` unzipped, rather than as {term}`qza` or {term}`qzv` files.
+  Each result in an artifact cache is referred to by the path to the cache and a key chosen by the user, and can be passed to {term}`actions <action>` and saved from them without being zipped and unzipped each time.
+  This saves considerable time when working with large artifacts, and lets users or compute nodes that share a file system share a single copy of an artifact.
+  `rachis` also keeps its working (temporary) files in an artifact cache at an (optionally) user-defined location, and uses that cache to resume a failed {term}`pipeline` run.
+  Artifact caches can be created and used through {term}`rachis-cli` and the {term}`Python 3 API`.
+  You can learn to use these in [*Using `rachis`*](https://use.rachis.org/en/stable/tutorials/use-the-artifact-cache/).
+
 artifact class
 : A type of {term}`artifact` that can exist in the {term}`rachis` ecosystem.
   Examples of artifact classes include `FeatureTable[Frequency]` and `DistanceMatrix`.
