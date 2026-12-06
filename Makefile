@@ -12,6 +12,7 @@ _copy-data:
 
 _build-html:
 	cd blog && jupyter book build --html
+	python add_plausible.py blog/_build/html
 
 _build-fast-preview:
 	cd blog && Q2DOC_FASTMODE= jupyter book build --html
